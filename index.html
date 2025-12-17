@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ярослав Калашников | Разработчик игр</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --neon-pink: #ff00ff;
+            --neon-blue: #00ffff;
+            --neon-purple: #9d00ff;
+            --bg-dark: #0a0a14;
+            --bg-light: #f8f8ff;
+            --text-dark: #ffffff;
+            --text-light: #222222;
+            --card-dark: #151520;
+            --card-light: #ffffff;
+            --shadow-neon: 0 0 15px var(--neon-pink), 0 0 25px var(--neon-blue);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: var(--transition);
+        }
+
+        body.light-theme {
+            background-color: var(--bg-light);
+            color: var(--text-light);
+        }
+
+        /* Анимация неонового пульса */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 10px var(--neon-pink), 0 0 20px var(--neon-blue); }
+            50% { box-shadow: 0 0 20px var(--neon-blue), 0 0 30px var(--neon-pink); }
+        }
+
+        @keyframes slideInLeft {
+            from { transform: translateX(-50px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(50px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        /* Header и навигация */
+        header {
+            background: linear-gradient(135deg, rgba(10, 10, 20, 0.95) 0%, rgba(21, 21, 32, 0.9) 100%);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 1.2rem 5%;
+            border-bottom: 2px solid var(--neon-pink);
+            box-shadow: var(--shadow-neon);
+        }
+
+        body.light-theme header {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(240, 240, 255, 0.9) 100%);
+            border-bottom: 2px solid var(--neon-blue);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--neon-pink), var(--neon-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 10px rgba(255, 0, 255, 0.5);
+            animation: pulse 2s infinite;
+            z-index: 1001;
+        }
+
+        /* Гамбургер-меню для мобильных */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--neon-pink);
+            font-size: 1.8rem;
+            cursor: pointer;
+            z-index: 1001;
+            transition: var(--transition);
+        }
+
+        body.light-theme .menu-toggle {
+            color: var(--neon-blue);
+        }
+
+        .menu-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        body.light-theme nav a {
+            color: var(--text-light);
+        }
+
+        nav a:hover {
+            color: var(--neon-blue);
+            background: rgba(0, 255, 255, 0.1);
+            transform: translateY(-3px);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--neon-pink);
+            transition: var(--transition);
+        }
+
+        nav a:hover::after {
+            width: 80%;
+            left: 10%;
+        }
+
+        .theme-toggle {
+            background: linear-gradient(90deg, var(--neon-pink), var(--neon-blue));
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: glow 3s infinite;
+            transition: var(--transition);
+            z-index: 1001;
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(30deg) scale(1.1);
+        }
+
+        /* Оверлей для мобильного меню */
+        .menu-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 999;
+            backdrop-filter: blur(3px);
+        }
+
+        .menu-overlay.active {
+            display: block;
+        }
+
+        /* Основной контент */
+        main {
+            margin-top: 100px;
+            padding: 0 5%;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Секция "Обо мне" */
+        .about-section {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            margin-bottom: 6rem;
+            padding: 3rem;
+            background: linear-gradient(135deg, rgba(255, 0, 255, 0.05), rgba(0, 255, 255, 0.05));
+            border-radius: 20px;
+            border: 1px solid rgba(255, 0, 255, 0.2);
+            animation: slideInLeft 1s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 0, 255, 0.1) 0%, transparent 70%);
+            z-index: -1;
+        }
+
+        body.light-theme .about-section {
+            background: linear-gradient(135deg, rgba(255, 0, 255, 0.03), rgba(0, 255, 255, 0.03));
+            border: 1px solid rgba(0, 255, 255, 0.3);
+        }
+
+        .about-photo {
+            flex-shrink: 0;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            border: 3px solid transparent;
+            background: linear-gradient(45deg, var(--neon-pink), var(--neon-blue)) border-box;
+            padding: 5px;
+            animation: float 4s ease-in-out infinite;
+            box-shadow: var(--shadow-neon);
+            overflow: hidden;
+        }
+
+        .about-photo img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .about-content {
+            flex: 1;
+        }
+
+        .about-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, var(--neon-pink), var(--neon-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+        }
+
+        .typing-text {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--neon-blue);
+            border-right: 3px solid var(--neon-pink);
+            white-space: nowrap;
+            overflow: hidden;
+            width: 0;
+            animation: typing 3.5s steps(30, end) 1s forwards;
+        }
+
+        .about-text {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .neon-button {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: linear-gradient(90deg, var(--neon-pink), var(--neon-blue));
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 15px rgba(255, 0, 255, 0.5);
+        }
+
+        .neon-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 0 25px rgba(255, 0, 255, 0.8);
+        }
+
+        /* Секции */
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--neon-pink), var(--neon-blue));
+            border-radius: 3px;
+        }
+
+        .skills-section, .projects-section, .education-section, .contact-section {
+            margin-bottom: 6rem;
+            animation: slideInRight 1s ease;
+        }
+
+        /* Навыки */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-card {
+            background: var(--card-dark);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 0, 255, 0.3);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        body.light-theme .skill-card {
+            background: var(--card-light);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-neon);
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 0, 255, 0.1), transparent);
+            transition: left 0.7s;
+        }
+
+        .skill-card:hover::before {
+            left: 100%;
+        }
+
+        .skill-card h3 {
+            color: var(--neon-pink);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .skill-card ul {
+            list-style-position: inside;
+            color: var(--text-dark);
+        }
+
+        body.light-theme .skill-card ul {
+            color: var(--text-light);
+        }
+
+        .skill-card li {
+            margin-bottom: 0.5rem;
+            padding-left: 0.5rem;
+        }
+
+        /* Проекты */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--card-dark);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            transition: var(--transition);
+        }
+
+        body.light-theme .project-card {
+            background: var(--card-light);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: var(--shadow-neon);
+        }
+
+        .project-img {
+            height: 200px;
+            background: linear-gradient(135deg, var(--neon-pink), var(--neon-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+        }
+
+        .project-content {
+            padding: 1.5rem;
+        }
+
+        .project-content h3 {
+            color: var(--neon-blue);
+            margin-bottom: 1rem;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .tag {
+            background: rgba(255, 0, 255, 0.2);
+            color: var(--neon-pink);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* Образование */
+        .education-timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .education-timeline::before {
+            content: '';
+            position: absolute;
+            left: 30px;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, var(--neon-pink), var(--neon-blue));
+        }
+
+        .education-item {
+            position: relative;
+            padding-left: 80px;
+            margin-bottom: 3rem;
+        }
+
+        .education-item::before {
+            content: '';
+            position: absolute;
+            left: 22px;
+            top: 5px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--neon-blue);
+            border: 4px solid var(--bg-dark);
+            box-shadow: 0 0 10px var(--neon-blue);
+        }
+
+        body.light-theme .education-item::before {
+            border: 4px solid var(--bg-light);
+        }
+
+        .education-item h3 {
+            color: var(--neon-pink);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Контакты */
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 2rem;
+            background: var(--card-dark);
+            border-radius: 15px;
+            text-decoration: none;
+            color: var(--text-dark);
+            transition: var(--transition);
+            border: 1px solid rgba(255, 0, 255, 0.3);
+        }
+
+        body.light-theme .contact-link {
+            background: var(--card-light);
+            color: var(--text-light);
+        }
+
+        .contact-link:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-neon);
+            color: var(--neon-blue);
+        }
+
+        .contact-link i {
+            font-size: 1.5rem;
+            color: var(--neon-pink);
+        }
+
+        /* Футер */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid rgba(255, 0, 255, 0.3);
+            margin-top: 4rem;
+            background: rgba(10, 10, 20, 0.8);
+        }
+
+        body.light-theme footer {
+            background: rgba(240, 240, 255, 0.8);
+        }
+
+        .footer-text {
+            color: var(--neon-blue);
+            animation: pulse 3s infinite;
+        }
+
+        /* Адаптивность для планшетов */
+        @media (max-width: 992px) {
+            .about-section {
+                flex-direction: column;
+                text-align: center;
+                gap: 2rem;
+            }
+            
+            .typing-text {
+                animation: none;
+                white-space: normal;
+                width: 100%;
+                border-right: none;
+            }
+            
+            .about-photo {
+                width: 280px;
+                height: 280px;
+            }
+        }
+
+        /* Адаптивность для мобильных (768px и меньше) */
+        @media (max-width: 768px) {
+            main {
+                margin-top: 140px;
+            }
+            
+            .menu-toggle {
+                display: block;
+                position: absolute;
+                left: 0;
+            }
+            
+            nav ul {
+                position: fixed;
+                top: 0;
+                left: -100%;
+                width: 70%;
+                height: 100vh;
+                background: var(--bg-dark);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                transition: var(--transition);
+                z-index: 1000;
+                padding: 2rem;
+                box-shadow: 5px 0 15px rgba(0, 0, 0, 0.3);
+            }
+            
+            body.light-theme nav ul {
+                background: var(--bg-light);
+            }
+            
+            nav ul.active {
+                left: 0;
+            }
+            
+            nav ul li {
+                width: 100%;
+                text-align: center;
+            }
+            
+            nav ul a {
+                display: block;
+                padding: 1rem;
+                font-size: 1.2rem;
+                border-radius: 10px;
+                margin-bottom: 1rem;
+                background: rgba(255, 0, 255, 0.1);
+            }
+            
+            .theme-toggle {
+                position: absolute;
+                top: 50%;
+                transform: translateY(-50%);
+                right: 0;
+                width: 45px;
+                height: 45px;
+            }
+            
+            .header-container {
+                flex-direction: row;
+                justify-content: center;
+                padding-top: 0;
+                min-height: 70px;
+            }
+            
+            .logo {
+                font-size: 1.6rem;
+            }
+            
+            .about-section {
+                padding: 1.5rem;
+                margin-bottom: 3rem;
+            }
+            
+            .about-content h1 {
+                font-size: 2.2rem;
+            }
+            
+            .typing-text {
+                font-size: 1.2rem;
+            }
+            
+            .about-text {
+                font-size: 1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .education-timeline::before {
+                left: 20px;
+            }
+            
+            .education-item {
+                padding-left: 60px;
+            }
+            
+            .education-item::before {
+                left: 12px;
+            }
+            
+            footer {
+                padding: 1.5rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Адаптивность для маленьких мобильных (480px и меньше) */
+        @media (max-width: 480px) {
+            .skills-grid, .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-links {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .about-photo {
+                width: 220px;
+                height: 220px;
+            }
+            
+            .about-content h1 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .skill-card, .project-card {
+                padding: 1.5rem;
+            }
+            
+            .project-img {
+                height: 150px;
+                font-size: 3rem;
+            }
+            
+            .contact-link {
+                width: 100%;
+                max-width: 300px;
+                padding: 0.8rem 1.5rem;
+            }
+            
+            .neon-button {
+                padding: 0.8rem 1.5rem;
+                font-size: 0.9rem;
+            }
+            
+            nav ul {
+                width: 80%;
+            }
+        }
+
+        /* Адаптивность для очень маленьких экранов (360px и меньше) */
+        @media (max-width: 360px) {
+            .about-photo {
+                width: 180px;
+                height: 180px;
+            }
+            
+            .about-content h1 {
+                font-size: 1.6rem;
+            }
+            
+            .logo {
+                font-size: 1.4rem;
+            }
+            
+            .section-title {
+                font-size: 1.6rem;
+            }
+            
+            .project-img {
+                height: 120px;
+                font-size: 2.5rem;
+            }
+            
+            .theme-toggle {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+            
+            .menu-toggle {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Стили для тач-устройств */
+        .touch-device .skill-card,
+        .touch-device .project-card {
+            cursor: pointer;
+        }
+        
+        .touch-device .skill-card:active,
+        .touch-device .project-card:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header и навигация -->
+    <header>
+        <div class="header-container">
+            <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="logo">KALASHNIKOV.DEV</div>
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#about">Обо мне</a></li>
+                    <li><a href="#skills">Навыки</a></li>
+                    <li><a href="#projects">Проекты</a></li>
+                    <li><a href="#education">Образование</a></li>
+                    <li><a href="#contact">Контакты</a></li>
+                </ul>
+            </nav>
+            <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Оверлей для мобильного меню -->
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+    <main>
+        <!-- Секция "Обо мне" -->
+        <section id="about" class="about-section">
+            <div class="about-photo">
+                <!-- Замените 1.png на путь к вашей фотографии -->
+                <img src="1.png" alt="Фото Ярослава Калашникова" onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'">
+            </div>
+            <div class="about-content">
+                <h1>Ярослав Калашников</h1>
+                <div class="typing-text">Разработчик игр | Digital-специалист</div>
+                <p class="about-text">
+                    Мне 15 лет, я активно учусь программированию и digital-творчеству. 
+                    Увлечен созданием игр, графикой и современными технологиями. 
+                    Ищу первые коммерческие проекты, чтобы применить свои навыки на практике, 
+                    помочь клиентам и развиваться как профессионал.
+                </p>
+                <a href="#contact" class="neon-button">Связаться со мной</a>
+            </div>
+        </section>
+
+        <!-- Секция "Навыки" -->
+        <section id="skills" class="skills-section">
+            <h2 class="section-title">Мои Навыки</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>🎮 Разработка игр</h3>
+                    <ul>
+                        <li>Создание 2D игр на <strong>Godot Engine</strong></li>
+                        <li>Программирование на <strong>GDScript</strong></li>
+                        <li>Базовые принципы геймдизайна</li>
+                        <li>Работа с физикой и анимациями</li>
+                    </ul>
+                </div>
+                <div class="skill-card">
+                    <h3>🎨 Графический дизайн</h3>
+                    <ul>
+                        <li>Профессиональная работа в <strong>Adobe Photoshop</strong></li>
+                        <li>Создание игровых ассетов и спрайтов</li>
+                        <li>Дизайн интерфейсов и логотипов</li>
+                        <li>Работа со слоями и цветокоррекция</li>
+                    </ul>
+                </div>
+                <div class="skill-card">
+                    <h3>💻 Программирование</h3>
+                    <ul>
+                        <li>Современный подход <strong>Vibe Coding</strong></li>
+                        <li>Понимание алгоритмов и логики</li>
+                        <li>Основы веб-технологий</li>
+                        <li>Адаптивная вёрстка</li>
+                    </ul>
+                </div>
+                <div class="skill-card">
+                    <h3>🌟 Профессиональные качества</h3>
+                    <ul>
+                        <li><strong>Креативность</strong> - генерация оригинальных идей</li>
+                        <li><strong>Пунктуальность</strong> - соблюдение дедлайнов</li>
+                        <li><strong>Работа в команде</strong> - коммуникабельность</li>
+                        <li><strong>Обучаемость</strong> - быстрое освоение нового</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секция "Проекты" -->
+        <section id="projects" class="projects-section">
+            <h2 class="section-title">Мои Проекты</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-img">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <div class="project-content">
+                        <h3>2D Платформер на Godot</h3>
+                        <p>Игра с уникальной механикой прыжков и системой сборки предметов. Полностью рабочий прототип с 3 уровнями сложности.</p>
+                        <div class="project-tags">
+                            <span class="tag">Godot</span>
+                            <span class="tag">GDScript</span>
+                            <span class="tag">Photoshop</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <div class="project-content">
+                        <h3>Набор спрайтов для игры</h3>
+                        <p>Создание полного набора графики для мобильной игры: персонажи, враги, предметы и фоны в едином стиле пиксель-арт.</p>
+                        <div class="project-tags">
+                            <span class="tag">Photoshop</span>
+                            <span class="tag">Pixel Art</span>
+                            <span class="tag">Дизайн</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <div class="project-content">
+                        <h3>Образовательный проект KiberOne</h3>
+                        <p>Командная разработка игрового проекта в рамках обучения. Ответственный за программирование игровой механики и дизайн уровней.</p>
+                        <div class="project-tags">
+                            <span class="tag">Teamwork</span>
+                            <span class="tag">Godot</span>
+                            <span class="tag">Vibe Coding</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секция "Образование" -->
+        <section id="education" class="education-section">
+            <h2 class="section-title">Образование</h2>
+            <div class="education-timeline">
+                <div class="education-item">
+                    <h3>KiberOne / КиберШкола Ван</h3>
+                    <p><strong>2023 - настоящее время</strong></p>
+                    <p>Углубленное изучение разработки игр на Godot, графического дизайна и современных IT-технологий. Выполнение учебных проектов.</p>
+                </div>
+                <div class="education-item">
+                    <h3>Курс "Лаборант химического анализа"</h3>
+                    <p><strong>2023 (3 месяца)</strong></p>
+                    <p>Колледж. Развил точность, внимательность к деталям и умение следовать инструкциям. Получил навыки работы в лабораторных условиях.</p>
+                </div>
+                <div class="education-item">
+                    <h3>Среднее общее образование</h3>
+                    <p><strong>В процессе</strong></p>
+                    <p>Школа. Активный участник IT-кружков и проектов. Углубленное изучение математики и информатики.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секция "Контакты" -->
+        <section id="contact" class="contact-section">
+            <h2 class="section-title">Контакты</h2>
+            <div class="contact-links">
+                <a href="mailto:jaroslavkalach0811@gmail.com" class="contact-link">
+                    <i class="fas fa-envelope"></i>
+                    <span>jaroslavkalach0811@gmail.com</span>
+                </a>
+                <a href="https://t.me/" target="_blank" class="contact-link">
+                    <i class="fab fa-telegram"></i>
+                    <span>Telegram (скоро)</span>
+                </a>
+                <a href="https://github.com/" target="_blank" class="contact-link">
+                    <i class="fab fa-github"></i>
+                    <span>GitHub (скоро)</span>
+                </a>
+            </div>
+            <p style="text-align: center; margin-top: 2rem; color: var(--neon-pink);">
+                📱 <strong>Важно:</strong> Для безопасности номер телефона не опубликован. Свяжитесь со мной по email или Telegram.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p class="footer-text">© 2023 Ярослав Калашников | Юный разработчик игр и digital-специалист</p>
+        <p style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.8;">Сайт создан с использованием HTML, CSS и JavaScript</p>
+    </footer>
+
+    <script>
+        // Переключение темы
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = themeToggle.querySelector('i');
+        
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('light-theme');
+            
+            if (document.body.classList.contains('light-theme')) {
+                themeIcon.className = 'fas fa-sun';
+                themeToggle.setAttribute('aria-label', 'Переключить на темную тему');
+                localStorage.setItem('theme', 'light');
+            } else {
+                themeIcon.className = 'fas fa-moon';
+                themeToggle.setAttribute('aria-label', 'Переключить на светлую тему');
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+
+        // Проверка сохраненной темы
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'light') {
+            document.body.classList.add('light-theme');
+            themeIcon.className = 'fas fa-sun';
+            themeToggle.setAttribute('aria-label', 'Переключить на темную тему');
+        }
+
+        // Мобильное меню
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+        const menuOverlay = document.getElementById('menuOverlay');
+        const menuIcon = menuToggle.querySelector('i');
+
+        function toggleMenu() {
+            navMenu.classList.toggle('active');
+            menuOverlay.classList.toggle('active');
+            document.body.style.overflow = navMenu.classList.contains('active') ? 'hidden' : '';
+            
+            // Меняем иконку гамбургера на крестик
+            if (navMenu.classList.contains('active')) {
+                menuIcon.className = 'fas fa-times';
+                menuToggle.setAttribute('aria-label', 'Закрыть меню');
+            } else {
+                menuIcon.className = 'fas fa-bars';
+                menuToggle.setAttribute('aria-label', 'Открыть меню');
+            }
+        }
+
+        menuToggle.addEventListener('click', toggleMenu);
+        
+        menuOverlay.addEventListener('click', () => {
+            if (navMenu.classList.contains('active')) {
+                toggleMenu();
+            }
+        });
+        
+        // Закрытие меню при клике на ссылку
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (navMenu.classList.contains('active')) {
+                    toggleMenu();
+                }
+            });
+        });
+
+        // Плавная прокрутка для навигации
+        document.querySelectorAll('nav a, .neon-button').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                if (this.getAttribute('href').startsWith('#')) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                    }
